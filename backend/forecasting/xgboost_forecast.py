@@ -80,6 +80,7 @@ def train_model(
         subsample=0.8,
         colsample_bytree=0.8,
         objective="reg:squarederror",
+        n_jobs=1,
         random_state=42
     )
 

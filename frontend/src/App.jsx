@@ -80,6 +80,7 @@ function App() {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [apiOffline, setApiOffline] = useState(false);
 
   const [cargoQuantity, setCargoQuantity] = useState(50000);
   const [origin, setOrigin] = useState("Australia");
@@ -106,7 +107,9 @@ function App() {
     const result = await response.json();
 
     if (result.error) {
-      throw new Error(result.error);
+      const domainErr = new Error(result.error);
+      domainErr.isDomainError = true;
+      throw domainErr;
     }
 
     return result;
@@ -122,9 +125,11 @@ function App() {
       .then((result) => {
         setData(result);
         setError("");
+        setApiOffline(false);
       })
       .catch((err) => {
         if (err.name === "AbortError") return;
+        setApiOffline(!err.isDomainError);
         setError(err.message || "Unable to connect to the backend service");
         setData(null);
       })
@@ -149,7 +154,9 @@ function App() {
         destination,
       });
       setData(result);
+      setApiOffline(false);
     } catch (err) {
+      setApiOffline(!err.isDomainError);
       setError(err.message || "Unable to connect to the backend service");
       setData(null);
     } finally {
@@ -228,12 +235,20 @@ function App() {
       })()
     : [];
 
-  const statusTone = error ? "is-error" : loading ? "is-busy" : "is-live";
-  const statusLabel = error
+  const statusTone = apiOffline
+    ? "is-error"
+    : loading
+      ? "is-busy"
+      : error
+        ? "is-busy"
+        : "is-live";
+  const statusLabel = apiOffline
     ? "API unreachable"
     : loading
       ? "Running model"
-      : "Engine ready";
+      : error
+        ? "No feasible match"
+        : "Engine ready";
 
   return (
     <div className="shell">
