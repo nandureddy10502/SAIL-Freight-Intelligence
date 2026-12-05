@@ -1,15 +1,9 @@
-import numpy as np
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 
 from decision_engine import run_decision
-from economics.contract_strategy import evaluate_contract_strategy
-from vessel_engine import find_feasible_vessels
-from forecasting.xgboost_forecast import forecast_future
 from economics.voyage_cost import calculate_voyage_cost
-from economics.optimization import risk_adjusted_timing
-from risk_engine import simulate_freight_risk
-from scenario_engine import build_scenarios
+from forecasting.xgboost_forecast import forecast_future
 
 
 app = FastAPI(
@@ -45,15 +39,24 @@ def health():
 
 @app.get("/api/forecast")
 def get_forecast(
+    origin: str = "Australia",
+    destination: str = "Dhamra",
     vessel_class: str = "Panamax",
-    days: int = 30
+    days: int = Query(30, ge=1, le=90)
 ):
-    forecast = forecast_future(
-        vessel_class=vessel_class,
-        days=days
-    )
+    try:
+        forecast = forecast_future(
+            origin=origin,
+            destination=destination,
+            vessel_class=vessel_class,
+            days=days
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
 
     return {
+        "origin": origin,
+        "destination": destination,
         "vessel_class": vessel_class,
         "days": days,
         "forecast": forecast
@@ -62,7 +65,7 @@ def get_forecast(
 
 @app.get("/api/decision")
 def get_decision(
-    cargo_quantity: int = 50000,
+    cargo_quantity: int = Query(50000, gt=0),
     origin: str = "Australia",
     destination: str = "Dhamra"
 ):
@@ -75,18 +78,17 @@ def get_decision(
 
 @app.get("/api/scenario")
 def get_scenario(
-    cargo_quantity: int = 50000,
-    freight_rate: float = 19.00,
-    distance_nm: float = 3000,
-    vessel_speed: float = 14.5,
-    fuel_price: float = 600,
-    fuel_consumption: float = 35,
-    port_cost: float = 75000,
-    waiting_days: float = 1.2,
-    demurrage_per_day: float = 25000
+    cargo_quantity: int = Query(50000, gt=0),
+    freight_rate: float = Query(19.00, ge=0),
+    distance_nm: float = Query(3000, gt=0),
+    vessel_speed: float = Query(14.5, gt=0),
+    fuel_price: float = Query(600, ge=0),
+    fuel_consumption: float = Query(35, ge=0),
+    port_cost: float = Query(75000, ge=0),
+    waiting_days: float = Query(1.2, ge=0),
+    demurrage_per_day: float = Query(25000, ge=0)
 ):
-
-    result = run_scenario(
+    result = calculate_voyage_cost(
         cargo_quantity=cargo_quantity,
         freight_rate=freight_rate,
         distance_nm=distance_nm,
