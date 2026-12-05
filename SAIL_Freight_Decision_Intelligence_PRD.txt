@@ -1,0 +1,1021 @@
+SAIL FREIGHT DECISION INTELLIGENCE ENGINE
+SIH 2026 – Product Requirements & Technical Planning Document
+
+Version: 1.0
+Problem Statement: SIH26006
+Title: Development of an Intelligent Freight Forecasting Model for Optimized Vessel Chartering and Bulk Cargo Procurement from Overseas to East Coast of India
+Organization: Ministry of Steel / SAIL
+Category: Software
+Domain: Transportation & Logistics
+
+1. EXECUTIVE SUMMARY
+
+This project proposes an AI-powered maritime decision-support platform for SAIL that forecasts bulk freight rates and converts those forecasts into practical procurement and vessel-chartering decisions.
+
+The system is not intended to be a generic shipping dashboard. Its core purpose is:
+
+Cargo requirement → market forecast → feasible vessels → port constraints → voyage economics → risk simulation → optimal charter timing → explainable recommendation.
+
+The system should answer questions such as:
+- Should SAIL charter now or wait?
+- Which vessel class/vessel is best for this cargo?
+- Which origin-to-East-Coast route is economically preferable?
+- Can the candidate vessel physically and operationally use the destination port?
+- What is the expected total logistics cost?
+- How much could waiting for a lower freight rate save, and what is the risk?
+- What happens if freight rises 10%, bunker rises 15%, congestion adds 2 days, or the vessel market tightens?
+- Why did the system recommend this option?
+
+The strongest differentiation is not claiming that freight forecasting or charter optimization is new. Commercial platforms such as Kpler and Veson IMOS already provide broad maritime intelligence and chartering capabilities. The proposed system is differentiated by being narrowly optimized around SAIL's overseas bulk-cargo procurement problem and East Coast Indian port constraints, combining forecasting, feasibility, economics, uncertainty and decision optimization into one focused workflow.
+
+2. SIH PROBLEM STATEMENT
+
+SIH26006 asks for an intelligent freight forecasting model for optimized vessel chartering and bulk cargo procurement from overseas to the East Coast of India.
+
+The stated problem includes:
+- Current vessel chartering is reactive.
+- Need to forecast freight rates.
+- Need to identify optimal market-entry/chartering timing.
+- Need vessel-type optimization considering port infrastructure.
+- Need idle-scenario management.
+- Need risk mitigation.
+- Need a manager-facing dashboard.
+- Inputs include historical freight rates by vessel type/routes, economic indicators, commodity prices, seasonality, real-time port congestion, and port constraints such as LOA, beam, draft and cargo handling.
+
+Relevant origins:
+Australia, United States, Mozambique, Russia, Indonesia.
+
+Relevant East Coast destinations:
+Paradip, Visakhapatnam, Gangavaram, Gopalpur, Dhamra, Sagar-Sandheads and Haldia.
+
+Important note:
+The SIH portal/mirrors have shown changing total problem counts as the 2026 list is updated. SIH26006 was most recently indexed with a national submission indicator of 0/500. This should not be interpreted as zero college-level competition. The official SIH portal remains the source of truth for the current problem statement and submission status.
+
+3. PRODUCT VISION
+
+Build a focused maritime decision-intelligence engine that helps SAIL move from reactive chartering to predictive, risk-aware procurement and charter planning.
+
+Vision statement:
+"Turn a cargo requirement into the best vessel, route and charter timing decision using freight forecasts, port constraints, voyage economics and uncertainty-aware optimization."
+
+4. TARGET USERS
+
+Primary:
+- SAIL Procurement Manager
+- SAIL Chartering Manager
+- Logistics/Supply Chain Planner
+
+Secondary:
+- Commercial/Finance teams
+- Senior management
+- Operations/Port planning teams
+
+5. CORE USER JOURNEY
+
+Step 1 – Create Cargo Requirement
+Input:
+- Commodity
+- Quantity
+- Origin
+- Destination
+- Required arrival date/window
+- Laycan window
+- Preferred vessel class
+- Maximum acceptable logistics cost
+- Priority
+
+Step 2 – Analyze Market
+System displays:
+- Current freight trend
+- Historical route trend
+- Forecast for 7/14/30 days
+- Forecast confidence interval
+- Relevant commodity and market indicators
+- Vessel supply/demand signals
+- Seasonality
+
+Step 3 – Generate Candidate Vessels
+System identifies vessels/vessel classes that can:
+- Carry the required quantity
+- Meet draft/LOA/beam restrictions
+- Handle cargo at origin/destination
+- Meet timing requirements
+
+Step 4 – Calculate Voyage Economics
+For each candidate:
+Expected Total Cost =
+Freight
++ Bunker/Fuel
++ Port Charges
++ Canal/Route Charges where applicable
++ Waiting/Congestion Cost
++ Demurrage Exposure
++ Repositioning Cost
++ Delay/Deadline Penalty
++ Other applicable voyage costs
+
+Step 5 – Optimize Charter Timing
+Compare:
+- Charter now
+- Charter in 3 days
+- Charter in 7 days
+- Charter in 14 days
+
+The exact horizons can be configurable.
+
+Step 6 – Run Risk/Scenario Simulation
+Examples:
+- Freight +10%
+- Freight -10%
+- Bunker +15%
+- Port delay +2 days
+- Cargo +20%
+- Deadline shortened by 5 days
+- Vessel availability reduced
+- Congestion worsens
+
+Step 7 – Recommend
+Output:
+- Recommended charter timing
+- Recommended vessel/vessel class
+- Recommended route
+- Expected total cost
+- Expected delay
+- Risk score
+- Confidence
+- Estimated savings versus baseline
+- Explanation of major decision factors
+
+6. FUNCTIONAL REQUIREMENTS
+
+FR-01: Cargo Requirement Engine
+The system shall allow users to create, save and modify bulk cargo requirements.
+
+FR-02: Freight Data Engine
+The system shall store historical freight observations by route, date and vessel class.
+
+FR-03: Freight Forecasting
+The system shall generate probabilistic freight forecasts for configurable horizons.
+
+Recommended initial horizons:
+7 days, 14 days and 30 days.
+
+FR-04: Market Signal Engine
+Features may include:
+- Freight history
+- Commodity price
+- Fuel/bunker proxy
+- FX
+- Trade volume
+- Seasonality
+- Vessel supply
+- Port congestion
+- Macro/economic indicators
+- Event/news signals where data permits
+
+FR-05: Vessel Database
+Store:
+- Vessel ID/name where available
+- Vessel type
+- DWT
+- LOA
+- Beam
+- Draft
+- Speed
+- Age
+- Cargo capability
+- Availability/ETA where data exists
+
+FR-06: Port Constraint Engine
+Store and evaluate:
+- Maximum draft
+- LOA restrictions
+- Beam restrictions
+- Berth characteristics
+- Cargo handling capacity
+- Loading/unloading rate
+- Congestion
+- Waiting time
+- Port operating constraints
+
+FR-07: Vessel-Port Compatibility
+For every candidate vessel, explain:
+- Feasible
+- Conditionally feasible
+- Not feasible
+
+Example:
+"Rejected: vessel draft exceeds destination port permitted draft under current conditions."
+
+FR-08: Voyage Cost Calculator
+Calculate expected voyage economics using configurable assumptions.
+
+FR-09: Charter Timing Optimizer
+Evaluate timing alternatives using forecast distributions rather than only point forecasts.
+
+FR-10: Vessel Selection Optimizer
+Select vessel/vessel class based on cost, feasibility, timing and risk.
+
+FR-11: Route Evaluation
+Compare feasible origin-destination alternatives.
+
+FR-12: Risk Engine
+Score risk from:
+- Freight volatility
+- Port congestion
+- Vessel availability
+- ETA uncertainty
+- Weather exposure
+- Geopolitical/event risk where defensible data exists
+- Deadline sensitivity
+
+FR-13: Scenario Simulator
+Allow users to modify key assumptions and instantly compare outcomes.
+
+FR-14: Monte Carlo Simulation
+Run repeated simulations to produce:
+- P10 cost
+- P50 cost
+- P90 cost
+- Probability of delay
+- Probability one charter timing beats another
+- Expected cost distribution
+
+FR-15: Explainability
+Recommendation should identify major contributing factors.
+
+Example:
+"Wait 3 days" because:
+- Forecast freight expected to fall
+- Vessel availability remains sufficient
+- Current port congestion is elevated
+- Waiting risk is below configured threshold
+
+FR-16: Interactive Map
+Show:
+- Origins
+- East Coast ports
+- Routes
+- Candidate vessels
+- Port congestion indicators
+- Relevant voyage information
+
+FR-17: Decision Control Room
+A management view should show:
+- Active cargo requirements
+- Recommended actions
+- Cost exposure
+- Forecast trend
+- Risk
+- Upcoming deadlines
+- Scenario results
+
+FR-18: Backtesting
+Users/developers shall be able to test model performance on historical periods.
+
+7. NON-FUNCTIONAL REQUIREMENTS
+
+- Fast enough for interactive scenario analysis.
+- Modular architecture.
+- Reproducible ML experiments.
+- Clear separation between raw data, features, predictions and optimization.
+- Explainable recommendations.
+- Audit trail for recommendation inputs and outputs.
+- Role-based access in production architecture.
+- API-first backend.
+- Ability to replace prototype/public data with SAIL/licensed data later.
+- No LLM should directly make the numerical chartering decision.
+
+8. ML / FORECASTING DESIGN
+
+Recommended progression:
+
+Baseline:
+1. Naive/persistence forecast
+2. Moving average
+3. ARIMA/Prophet-type time-series baseline
+
+ML:
+4. XGBoost/LightGBM with engineered lag/market features
+5. LSTM/Temporal model if justified by data volume
+
+Advanced:
+6. Transformer/hybrid model
+7. Probabilistic forecasting / quantile regression
+
+The team should not jump immediately to a Transformer.
+
+The competition-winning approach is more likely to come from:
+- Good problem framing
+- Strong feature engineering
+- Realistic backtesting
+- Integration with optimization
+- Excellent explainability
+than from using the most complicated neural network.
+
+Metrics:
+- MAE
+- RMSE
+- MAPE where appropriate
+- Directional accuracy
+- Prediction interval coverage
+- Calibration of uncertainty
+
+Use time-based train/validation/test splits. Never randomly shuffle a time series.
+
+9. OPTIMIZATION DESIGN
+
+The optimization layer should consume forecasts rather than replace them.
+
+Possible decisions:
+- Charter now vs later
+- Vessel selection
+- Route
+- Vessel speed/arrival tradeoff where data permits
+- Cargo allocation
+- Risk/cost tradeoff
+
+Objective example:
+
+Minimize:
+Expected Freight Cost
++ Fuel Cost
++ Port Cost
++ Expected Waiting Cost
++ Expected Demurrage
++ Delay Penalty
++ Risk Penalty
+
+Subject to:
+- Vessel capacity
+- Port draft
+- LOA
+- Beam
+- Cargo compatibility
+- Availability
+- Arrival deadline
+- Laycan
+- Operational constraints
+
+Tools:
+- OR-Tools
+- Pyomo
+- MILP
+- Stochastic optimization
+- Robust optimization where appropriate
+
+10. UNCERTAINTY AND SIMULATION
+
+This is an important differentiator.
+
+Do not output:
+"Freight will be $X."
+
+Prefer:
+"Expected freight: $X
+P10: $A
+P50: $X
+P90: $B
+Probability freight is lower after 7 days: Y%."
+
+Then combine this with operational uncertainty.
+
+Example:
+Option A – Charter now
+Expected cost: $X
+P90 cost: $Y
+Delay probability: 8%
+
+Option B – Wait 7 days
+Expected cost: $X-Δ
+P90 cost: $Y+Δ2
+Delay probability: 19%
+
+The optimizer can therefore recommend waiting only when expected savings justify the additional risk.
+
+11. PORT INTELLIGENCE
+
+Initial ports:
+- Paradip
+- Visakhapatnam
+- Gangavaram
+- Gopalpur
+- Dhamra
+- Sagar-Sandheads
+- Haldia
+
+Port data should include:
+- Draft limits
+- LOA/beam constraints
+- Berth details
+- Cargo handling
+- Waiting/congestion
+- Turnaround assumptions
+
+Potential public sources include Indian Ports Association and individual port authority publications.
+
+12. DATA STRATEGY
+
+Biggest project risk: data availability.
+
+Hard data:
+- Exact historical route-level freight rates are often commercial.
+- Large-scale historical/live AIS data is often commercial or restricted.
+
+More accessible:
+- UN Comtrade trade data
+- Indian port infrastructure/publications
+- Public vessel specifications
+- Public weather
+- Public macroeconomic indicators
+- Commodity/fuel proxies
+- Some public freight-market reports
+
+Commercial sources worth understanding:
+- Baltic Exchange
+- Argus
+- S&P Global Commodity Insights / Platts
+- Kpler
+- Veson
+- AIS providers such as VesselFinder
+
+Prototype principle:
+Use public/proxy/synthetic data honestly when necessary. Do not pretend it is proprietary SAIL data.
+
+Production architecture:
+Data adapters should be designed so licensed SAIL/Baltic/Platts/AIS feeds can later replace prototype sources.
+
+13. RECOMMENDED MVP
+
+MUST HAVE:
+1. Cargo requirement input
+2. Historical/proxy freight dataset
+3. Freight forecast
+4. Vessel database
+5. Port constraint engine
+6. Vessel-port compatibility
+7. Voyage cost calculator
+8. Charter timing comparison
+9. Risk score
+10. Scenario simulator
+11. Explainable recommendation
+12. Strong dashboard
+
+SHOULD HAVE:
+13. Monte Carlo simulation
+14. Interactive route map
+15. Historical backtesting
+16. Port congestion model
+
+DO NOT BUILD UNTIL CORE SYSTEM WORKS:
+- Full real-time AIS platform
+- Advanced weather prediction
+- Autonomous procurement agent
+- Global vessel optimization
+- Full digital twin
+- Geopolitical prediction engine
+- Massive-scale streaming architecture
+
+14. TECHNICAL ARCHITECTURE
+
+Data Sources
+↓
+Data Ingestion / ETL
+↓
+Data Lake / PostgreSQL
+↓
+Feature Engineering
+↓
+ ┌───────────────────────────────┐
+ │ Freight Forecast Model        │
+ │ Port Congestion Model         │
+ │ Vessel/Port Feasibility       │
+ │ Risk Model                    │
+ └───────────────────────────────┘
+↓
+Voyage Economics Engine
+↓
+Optimization Engine
+↓
+Scenario / Monte Carlo Engine
+↓
+Decision Intelligence Layer
+↓
+FastAPI Backend
+↓
+Next.js / React Frontend
+↓
+Dashboard + Map + Recommendation + Reports
+
+Suggested stack:
+Frontend:
+- Next.js
+- React
+- Tailwind CSS
+- Mapbox or Leaflet
+- Plotly/ECharts
+
+Backend:
+- Python
+- FastAPI
+- Pandas
+- NumPy
+- scikit-learn
+- XGBoost/LightGBM
+- PyTorch only if needed
+- OR-Tools/Pyomo
+
+Database:
+- PostgreSQL
+- PostGIS
+- TimescaleDB optional
+
+Deployment:
+- Docker
+- Cloud VM/container platform
+- CI/CD optional
+
+15. LLM ROLE
+
+Use an LLM only as an explanation/interface layer.
+
+Good:
+"The optimizer recommends waiting 3 days because..."
+
+Bad:
+"Ask the LLM which ship to charter."
+
+The numerical recommendation must come from:
+Forecast model + constraints + cost engine + optimization + simulation.
+
+The LLM can:
+- Explain recommendations
+- Summarize scenarios
+- Answer natural-language questions over system outputs
+- Generate management reports
+
+16. UI / PRODUCT DESIGN
+
+The product should feel like an operations control system, not a student CRUD dashboard.
+
+Recommended screens:
+
+A. Executive Control Room
+- Total cargo exposure
+- Current freight index
+- Forecast direction
+- Active recommendations
+- Risk alerts
+- Potential savings
+
+B. Cargo Requirement Workspace
+- Cargo details
+- Timeline
+- Origin/destination
+- Required arrival
+- Quantity
+
+C. Market Intelligence
+- Freight history
+- Forecast
+- Confidence band
+- Commodity/fuel signals
+- Market drivers
+
+D. Vessel Intelligence
+- Candidate vessel table
+- Compatibility
+- DWT
+- Draft
+- ETA
+- Estimated cost
+
+E. Port Intelligence
+- Map
+- Congestion
+- Draft
+- Berths
+- Waiting time
+
+F. Optimization Workspace
+- Charter now / 3d / 7d / 14d
+- Cost distribution
+- Risk
+- Savings
+- Recommendation
+
+G. Scenario Lab
+Sliders/toggles for:
+- Freight
+- Bunker
+- Congestion
+- Cargo
+- Deadline
+- Vessel availability
+
+H. Recommendation Report
+- Recommendation
+- Confidence
+- Expected cost
+- Risk
+- Savings
+- Explanation
+- Assumptions
+
+17. RESEARCH FOUNDATION
+
+Core papers to study:
+
+1. Kjeldsberg, Munim & Schramm (2026)
+"Machine learning in freight rate forecasting: a systematic literature review"
+Maritime Economics & Logistics, 28, 562–592.
+DOI: 10.1057/s41278-025-00334-3
+Use: Best starting point; maps the freight forecasting research landscape.
+
+2. Luo et al. (2026)
+"Dry Bulk Freight Rate Prediction and Interpretive Analysis: Transformer-Based Hybrid Model with Domain Adaptation"
+Transportation Research Record.
+DOI: 10.1177/03611981261441288
+Use: Modern advanced freight forecasting benchmark.
+
+3. Katris & Kavussanos (2021)
+"Time series forecasting methods for the Baltic dry index"
+Journal of Forecasting.
+DOI: 10.1002/for.2780
+Use: Strong classical/ML forecasting baseline.
+
+4. Lim & Kim (2021)
+"Forecasting Bulk Freight Rates with Machine Learning Methods"
+Journal of the Korea Society of Computer and Information.
+DOI: 10.9708/jksci.2021.26.07.127
+Use: Decomposition and ML forecasting methods.
+
+5. Wu et al. (2026)
+"Forecasting dry bulk freight index for maritime decision-making: A hybrid signal decomposition and probabilistic modeling approach"
+Applied Mathematical Modelling, 152, 116578.
+DOI: 10.1016/j.apm.2025.116578
+Use: Probabilistic forecasting and uncertainty.
+
+6. Wang et al. (2024)
+"Freight rate index forecasting with Prophet model based on multi-dimensional significant events"
+Expert Systems with Applications.
+DOI: 10.1016/j.eswa.2024.123451
+Use: Event-aware forecasting.
+
+7. Qu, Hong & Tan (2026)
+"Shipping News Sentiment Meets Multiscale Decomposition: A Dual-Gated Deep Model for Baltic Dry Index Forecasting"
+Applied Sciences, 16(6), 2739.
+DOI: 10.3390/app16062739
+Use: News/sentiment signals.
+
+8. Arslan & Papageorgiou (2017)
+"Bulk ship fleet renewal and deployment under uncertainty: A multi-stage stochastic programming approach"
+Transportation Research Part E, 97, 69–96.
+Use: Highly relevant uncertainty-aware bulk shipping optimization.
+
+9. Fagerholt, Hvattum, Papageorgiou & Urrutia (2023)
+"Maritime inventory routing: recent trends and future directions"
+International Transactions in Operational Research, 30, 3013–3056.
+DOI: 10.1111/itor.13313
+Use: Optimization literature review.
+
+10. "Solving a maritime inventory routing problem under uncertainty using optimization and simulation" (2023)
+Computational Management Science.
+DOI: 10.1007/s10287-023-00459-x
+Use: Combining optimization and simulation.
+
+11. Souto dos Santos Diz, Hamacher & Oliveira
+"A robust optimization model for the maritime inventory routing problem."
+Use: Robust optimization under weather, vessel and congestion uncertainty.
+
+12. "Shipping Optimisation Systems (SOS): tramp optimisation perspective" (2017)
+Journal of Shipping and Trade.
+DOI: 10.1186/s41072-017-0021-y
+Use: Tramp shipping decisions, cargo, laycan, ports, freight and demurrage.
+
+13. Norstad, Fagerholt & Laporte (2011)
+"Tramp ship routing and scheduling with speed optimization"
+Transportation Research Part C, 19(5), 853–865.
+DOI: 10.1016/j.trc.2010.05.001
+Use: Speed/fuel/routing optimization.
+
+14. "A Rich Model for the Tramp Ship Routing and Scheduling Problem—Solved through Column Generation" (2025)
+Transportation Research Part E.
+DOI: 10.1016/j.tre.2025.104019
+Use: Advanced tramp optimization.
+
+15. "A Deep Learning Approach for Port Congestion Estimation and Prediction" (2022)
+Maritime Policy & Management.
+DOI: 10.1080/03088839.2022.2057608
+Use: AIS-derived port congestion prediction.
+
+16. "Doing shipping well with predictions: machine learning-based port congestion analysis" (2025)
+Maritime Policy & Management.
+DOI: 10.1080/03088839.2025.2483993
+Use: Modern congestion prediction.
+
+Recommended first 8:
+- Freight ML systematic review (2026)
+- Maritime inventory routing review (2023)
+- Transformer dry bulk forecasting (2026)
+- BDI time-series forecasting (2021)
+- Event-based freight forecasting (2024)
+- Bulk ship fleet deployment under uncertainty (2017)
+- Optimization + simulation (2023)
+- AIS port congestion (2022)
+
+18. RESEARCH GAP
+
+Proposed research gap:
+
+"Existing research has extensively addressed individual components such as dry-bulk freight-rate forecasting, port-congestion prediction, vessel routing and maritime inventory optimization. However, these areas are commonly studied as separate problems. Our proposed system aims to integrate probabilistic freight forecasting with vessel/port feasibility, uncertainty-aware voyage economics and charter-timing optimization into a unified decision-support framework tailored to overseas bulk-cargo procurement for India's East Coast."
+
+This is a defensible gap. Do not claim that no one has ever built freight forecasting or charter optimization.
+
+19. COMPETITIVE LANDSCAPE
+
+Kpler:
+- Global commodity and maritime intelligence
+- Large vessel coverage
+- Freight analytics
+- AIS
+- Port congestion
+- Voyage calculator
+- Chartering intelligence
+- Historical data
+
+Veson IMOS:
+- Commercial maritime operations/chartering platform
+- Voyage estimation
+- Freight calculations
+- Scheduling
+- Contracts
+- P&L
+- Market data
+- Chartering workflows
+
+Implication:
+Do not pitch:
+"We invented AI freight forecasting."
+
+Pitch:
+"We built a focused decision engine for SAIL's East Coast bulk procurement problem, integrating route-specific forecasting with Indian port constraints, vessel feasibility, risk-adjusted total cost and charter timing."
+
+20. FEASIBILITY ASSESSMENT
+
+Full commercial-grade platform:
+NO — not realistic for a student hackathon timeline.
+
+Sophisticated SIH prototype:
+YES — approximately 7/10 feasibility.
+
+Main risk:
+DATA, not coding.
+
+Domain learning is also necessary:
+- DWT
+- LOA
+- Beam
+- Draft
+- Laycan
+- Demurrage
+- Voyage charter
+- Time charter
+- Freight indices
+- Vessel classes
+- Port restrictions
+- Bunker/fuel economics
+
+21. VALIDATION PLAN
+
+Do not fabricate performance.
+
+Forecasting:
+- Compare against naive baseline.
+- Use time-based backtesting.
+- Report MAE/RMSE/MAPE as appropriate.
+- Report interval coverage for probabilistic predictions.
+
+Optimization:
+Compare:
+1. Current/naive strategy
+2. Forecast-only strategy
+3. Forecast + optimization strategy
+
+Measure:
+- Expected total cost
+- P90 cost
+- Delay probability
+- Charter timing decisions
+- Feasibility violations
+- Potential savings
+
+If only proxy/synthetic data is available:
+Clearly label the experiment as a prototype validation and show how production data would replace it.
+
+22. DEMO SCENARIO
+
+Create one realistic end-to-end cargo case.
+
+Example structure:
+Cargo:
+- Bulk commodity
+- Quantity: configurable
+- Origin: Australia
+- Destination: Dhamra/Paradip
+- Required arrival: configurable
+
+System:
+1. Reads requirement.
+2. Shows current freight.
+3. Forecasts 7/14/30 days.
+4. Generates candidate vessels.
+5. Eliminates port-incompatible vessels.
+6. Calculates voyage economics.
+7. Simulates charter now vs wait.
+8. Runs Monte Carlo.
+9. Shows risk-adjusted cost.
+10. Recommends an action.
+11. Explains why.
+12. User changes congestion/freight/bunker assumptions.
+13. Recommendation updates.
+
+This should be the primary demo story.
+
+23. TEAM STRUCTURE FOR 6 PEOPLE
+
+Person 1–2:
+ML/Data
+- Data pipeline
+- Freight forecasting
+- Feature engineering
+- Backtesting
+
+Person 3:
+Optimization/Operations Research
+- Cost model
+- Constraints
+- MILP/stochastic optimization
+- Monte Carlo
+
+Person 4:
+Backend/Data Architecture
+- FastAPI
+- PostgreSQL/PostGIS
+- APIs
+- Data model
+
+Person 5:
+Frontend/GIS
+- Next.js
+- Dashboard
+- Charts
+- Maps
+- Scenario UI
+
+Person 6:
+Integration/QA/Product
+- End-to-end integration
+- Testing
+- Documentation
+- Demo
+- Presentation
+- Domain research
+
+24. DEVELOPMENT PHASES
+
+Phase 1 – Domain and architecture
+- Understand chartering terminology.
+- Define data schema.
+- Define cost function.
+- Define optimization variables.
+- Build system architecture.
+
+Phase 2 – Data
+- Acquire public/proxy datasets.
+- Clean and normalize.
+- Build route/vessel/port tables.
+- Create synthetic augmentation only where necessary.
+
+Phase 3 – Forecasting
+- Implement baseline.
+- Implement XGBoost/LightGBM.
+- Backtest.
+- Add uncertainty.
+
+Phase 4 – Port/vessel engine
+- Port constraints.
+- Vessel matching.
+- Feasibility explanations.
+
+Phase 5 – Economics
+- Voyage cost.
+- Waiting.
+- Demurrage assumptions.
+- Delay penalties.
+
+Phase 6 – Optimization
+- Charter timing.
+- Vessel selection.
+- Route choice.
+
+Phase 7 – Scenario simulation
+- Monte Carlo.
+- Risk scores.
+- Sensitivity analysis.
+
+Phase 8 – Product
+- Dashboard.
+- Map.
+- Recommendation view.
+- Scenario lab.
+
+Phase 9 – Validation
+- Historical tests.
+- Baseline comparison.
+- Stress testing.
+
+Phase 10 – SIH presentation
+- Problem.
+- Existing gap.
+- Architecture.
+- Live demo.
+- Results.
+- Limitations.
+- Deployment path.
+
+25. WHAT WILL MAKE THIS PROJECT STAND OUT
+
+1. It produces decisions, not just predictions.
+2. It combines ML + optimization + simulation.
+3. It respects physical port constraints.
+4. It gives uncertainty instead of fake certainty.
+5. It explains recommendations.
+6. It demonstrates counterfactual scenarios.
+7. It can be shown as an end-to-end operational workflow.
+8. It is tailored to East Coast Indian bulk procurement.
+9. It has a credible path from public prototype data to SAIL/licensed production data.
+
+26. WHAT NOT TO DO
+
+- Do not build only a dashboard.
+- Do not build only a freight prediction graph.
+- Do not claim global novelty.
+- Do not claim 95%+ forecast accuracy without rigorous evidence.
+- Do not use random train/test splits on time series.
+- Do not fabricate SAIL operational data.
+- Do not make the LLM the decision-maker.
+- Do not spend most of the hackathon building live AIS infrastructure.
+- Do not overbuild the UI before the optimizer works.
+- Do not add features simply because they look impressive.
+
+27. SIH SOLUTION DESCRIPTION
+
+Short version for the SIH form:
+
+"An AI-powered maritime decision-support platform that forecasts freight rates and optimizes bulk-cargo procurement and vessel chartering for SAIL. It combines market trends, vessel availability, port constraints, congestion, fuel costs and delivery requirements to recommend the optimal vessel, route and charter timing. A risk-aware optimization engine and scenario simulator estimate total landed cost, delays and potential savings, providing explainable, data-driven recommendations to procurement and chartering teams."
+
+28. PROJECT POSITIONING
+
+Recommended product name:
+SAIL Freight Decision Intelligence Engine
+
+Alternative:
+Freight Intelligence & Charter Optimization Platform
+
+Core tagline:
+"From cargo requirement to optimal charter decision."
+
+Team name under consideration:
+Code Blooded
+
+29. FINAL STRATEGIC ASSESSMENT
+
+This is a strong SIH problem for a technically ambitious team, but only if the team accepts the data challenge.
+
+The winning version should not attempt to recreate Kpler.
+
+The winning version should demonstrate a narrow but deep capability:
+
+Given a real cargo requirement, the system can forecast the market, identify feasible vessels, understand East Coast port restrictions, calculate total expected cost, quantify uncertainty, compare charter timings and produce an explainable recommendation.
+
+That is the core product.
+
+The architecture should be production-oriented, while the prototype should remain achievable.
+
+30. NEXT IMMEDIATE TASKS
+
+Before coding:
+1. Read the first 8 research papers.
+2. Learn bulk shipping/chartering terminology.
+3. Finalize the mathematical objective.
+4. Define the database schema.
+5. Decide exactly which public datasets will be used.
+6. Create one realistic demo cargo scenario.
+7. Build the baseline before the advanced model.
+8. Define success metrics.
+
+Then build in this order:
+Data → Forecast → Port/Vessel Feasibility → Cost Engine → Optimization → Simulation → UI → Explainability → Demo.
+
+END OF DOCUMENT

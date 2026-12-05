@@ -1,0 +1,1432 @@
+/* ==========================================================================
+   SAIL Freight — Workspace Layout & Components
+   4px spacing scale · Graphite neutral ramp · Single maritime brass accent
+   ========================================================================== */
+
+.shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-page);
+}
+
+/* Top bar (56px, quiet chrome) */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  height: 56px;
+  background-color: var(--bg-deep);
+  border-bottom: 1px solid var(--border-default);
+}
+
+.topbar-inner {
+  max-width: 1440px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text-primary);
+}
+
+.brand-name {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.brand-divider {
+  width: 1px;
+  height: 16px;
+  background-color: var(--border-strong);
+}
+
+.brand-sub {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+/* Signature detail: Nautical route coordinate strip */
+.route-strip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  padding: 4px 12px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.route-track {
+  position: relative;
+  width: 48px;
+  height: 1px;
+  background-color: var(--border-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.route-track-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--accent);
+}
+
+.route-sep {
+  color: var(--text-muted);
+}
+
+.route-dist {
+  color: var(--text-muted);
+}
+
+.engine-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.status-dot.is-live {
+  background-color: var(--positive);
+}
+
+.status-dot.is-busy {
+  background-color: var(--accent);
+}
+
+.status-dot.is-error {
+  background-color: var(--negative);
+}
+
+/* Main fluid workspace */
+.workspace {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 24px 32px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Base panel */
+.panel {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-card);
+  padding: 24px;
+}
+
+.panel-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.panel-head h2 {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--text-primary);
+}
+
+.panel-head p {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.quiet-tag {
+  font-size: 12px;
+  color: var(--text-secondary);
+  background-color: var(--bg-raised);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  padding: 4px 8px;
+  white-space: nowrap;
+}
+
+.quiet-count {
+  font-size: 12px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  padding-top: 2px;
+}
+
+/* ==========================================================================
+   1. Procurement Control Panel
+   ========================================================================== */
+.control-header {
+  margin-bottom: 20px;
+}
+
+.control-header h1 {
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+}
+
+.control-header p {
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.control-form {
+  display: grid;
+  grid-template-columns: minmax(160px, 1.1fr) repeat(3, minmax(160px, 1fr)) auto;
+  gap: 16px;
+  align-items: end;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field label {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+.input-with-unit {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-with-unit input {
+  width: 100%;
+  height: 40px;
+  padding: 0 36px 0 12px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border-default);
+  background-color: var(--bg-raised);
+  color: var(--text-primary);
+  font-size: 14px;
+  transition: border-color var(--dur-fast) var(--ease),
+    background-color var(--dur-fast) var(--ease);
+}
+
+.unit-tag {
+  position: absolute;
+  right: 12px;
+  font-size: 12px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.select-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.select-wrap select {
+  width: 100%;
+  height: 40px;
+  padding: 0 36px 0 12px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border-default);
+  background-color: var(--bg-raised);
+  color: var(--text-primary);
+  font-size: 14px;
+  appearance: none;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease),
+    background-color var(--dur-fast) var(--ease);
+}
+
+.select-chevron {
+  position: absolute;
+  right: 12px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.input-with-unit input:hover,
+.select-wrap select:hover {
+  border-color: var(--border-strong);
+}
+
+.input-with-unit input:focus-visible,
+.select-wrap select:focus-visible {
+  outline: 2px solid var(--accent-border);
+  outline-offset: 2px;
+  border-color: var(--accent);
+}
+
+/* Off-white primary button on dark surface (deliberate, zero glow) */
+.btn-primary {
+  height: 40px;
+  padding: 0 20px;
+  border-radius: var(--radius-control);
+  border: 1px solid transparent;
+  background-color: var(--text-primary);
+  color: var(--bg-deep);
+  font-size: 14px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color var(--dur-fast) var(--ease),
+    transform var(--dur-fast) var(--ease),
+    opacity var(--dur-fast) var(--ease);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: #ffffff;
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn-primary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.btn-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.alert-banner {
+  margin-top: 16px;
+  padding: 12px 16px;
+  border-radius: var(--radius-control);
+  background-color: var(--negative-soft);
+  border: 1px solid rgba(229, 83, 83, 0.28);
+  color: #f3a1a1;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Loading state (calm static blocks, zero looping pulse) */
+.loading-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.loading-title {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.loading-sub {
+  font-size: 13px;
+  color: var(--text-secondary);
+  max-width: 64ch;
+}
+
+.skeleton-row {
+  margin-top: 8px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.skeleton-block {
+  height: 88px;
+  border-radius: var(--radius-inner);
+  background-color: var(--bg-raised);
+  border: 1px solid var(--border-subtle);
+}
+
+/* ==========================================================================
+   Results Entrance & Refresh
+   ========================================================================== */
+@keyframes fadeRise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.results-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  animation: fadeRise var(--dur-enter) var(--ease) both;
+  transition: opacity var(--dur-mid) var(--ease);
+}
+
+.results-stack.is-refreshing {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   2. Final Decision & Market Metrics
+   ========================================================================== */
+.decision-band {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.decision-primary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.eyebrow {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.decision-headline-row {
+  margin-top: 8px;
+}
+
+.decision-headline-row h2 {
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.headline-sep {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.accent-text {
+  color: var(--accent);
+}
+
+.decision-sub {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.decision-sub strong {
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.decision-cost {
+  text-align: right;
+  flex-shrink: 0;
+  padding-left: 32px;
+  border-left: 1px solid var(--border-subtle);
+}
+
+.cost-figure {
+  margin-top: 8px;
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.cost-meta {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.metrics-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.stat-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-card);
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.stat-label {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.stat-value {
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+}
+
+.stat-unit {
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--text-muted);
+  margin-left: 2px;
+}
+
+.stat-meta {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.is-positive {
+  color: var(--positive);
+}
+
+.is-negative {
+  color: var(--negative);
+}
+
+.icon-positive {
+  color: var(--positive);
+  flex-shrink: 0;
+}
+
+.icon-negative {
+  color: var(--negative);
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   3. Asymmetric Splits (Vessel Intelligence & Fleet)
+   ========================================================================== */
+.split-7-5 {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.split-6-6 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.selected-vessel-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.vessel-title {
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--text-primary);
+}
+
+.vessel-class {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.selected-vessel-rate {
+  text-align: right;
+}
+
+.rate-big {
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--accent);
+}
+
+.rate-big span {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.rate-sub {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.spec-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.spec-cell span {
+  display: block;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.spec-cell strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+/* Voyage cost composition bar */
+.cost-breakdown {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.breakdown-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+}
+
+.breakdown-bar {
+  height: 8px;
+  border-radius: 4px;
+  background-color: var(--bg-raised);
+  display: flex;
+  overflow: hidden;
+  gap: 2px;
+}
+
+.breakdown-seg {
+  height: 100%;
+  border-radius: 2px;
+}
+
+.seg-freight {
+  background-color: #d4d6dc;
+}
+
+.seg-fuel {
+  background-color: #7c818d;
+}
+
+.seg-port {
+  background-color: #4b4f59;
+}
+
+.seg-risk {
+  background-color: var(--accent);
+}
+
+.breakdown-legend {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px 20px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.legend-name {
+  color: var(--text-secondary);
+}
+
+.legend-val {
+  margin-left: auto;
+  color: var(--text-primary);
+}
+
+/* Runner-up box (nested radius: 14 - 4 = 10px) */
+.runner-up {
+  margin-top: 20px;
+  padding: 16px;
+  border-radius: var(--radius-inner);
+  background-color: var(--bg-raised);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.runner-label {
+  display: block;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.runner-name {
+  margin-top: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.runner-name span {
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+.runner-price {
+  text-align: right;
+}
+
+.runner-price strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.runner-price span {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+}
+
+.criteria-block {
+  margin-top: 20px;
+}
+
+.criteria-block h3 {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+}
+
+.criteria-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px 16px;
+}
+
+.criteria-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   4. Feasible Fleet Ranked Table
+   ========================================================================== */
+.fleet-table {
+  display: flex;
+  flex-direction: column;
+}
+
+.fleet-row {
+  display: grid;
+  grid-template-columns: minmax(140px, 1.8fr) 64px 64px 88px;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: var(--radius-control);
+  border-bottom: 1px solid var(--border-subtle);
+  transition: background-color var(--dur-fast) var(--ease);
+}
+
+.fleet-row:last-child {
+  border-bottom: none;
+}
+
+.fleet-head {
+  padding-top: 0;
+  padding-bottom: 12px;
+  font-size: 12px;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border-default);
+  border-radius: 0;
+}
+
+.fleet-row:not(.fleet-head):hover {
+  background-color: var(--bg-raised);
+}
+
+.fleet-row.is-selected {
+  background-color: var(--bg-raised);
+  border-bottom-color: transparent;
+  box-shadow: inset 2px 0 0 var(--accent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.fleet-vessel-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fleet-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.selected-indicator {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--accent);
+  background-color: var(--accent-soft);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.fleet-sub {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.fleet-mini-track {
+  margin-top: 8px;
+  height: 3px;
+  border-radius: 2px;
+  background-color: rgba(237, 237, 238, 0.06);
+  overflow: hidden;
+}
+
+.fleet-mini-bar {
+  height: 100%;
+  border-radius: 2px;
+  background-color: #5b5f6a;
+}
+
+.fleet-mini-bar.is-selected {
+  background-color: var(--accent);
+}
+
+.fleet-meta {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.fleet-rate {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.align-right {
+  text-align: right;
+}
+
+/* ==========================================================================
+   5. Excluded Vessels Table
+   ========================================================================== */
+.rejected-table {
+  display: flex;
+  flex-direction: column;
+}
+
+.rejected-row {
+  display: grid;
+  grid-template-columns: 180px 120px 110px 1fr;
+  align-items: start;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.rejected-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.rejected-head {
+  padding-top: 0;
+  padding-bottom: 12px;
+  font-size: 12px;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border-default);
+}
+
+.rejected-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.rejected-class,
+.rejected-dwt {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.rejected-reasons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.reason-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   6. Port Intelligence & Berth Clearance Envelope (Visual Moment 2)
+   ========================================================================== */
+.port-layout {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.port-specs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.port-spec-cell {
+  padding: 16px;
+  border-radius: var(--radius-inner);
+  background-color: var(--bg-raised);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.port-spec-cell span {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.port-spec-cell strong {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.clearance-box {
+  padding: 20px;
+  border-radius: var(--radius-inner);
+  background-color: var(--bg-raised);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.clearance-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.clearance-header h3 {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.clearance-header p {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.clearance-status {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--positive);
+  background-color: var(--positive-soft);
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+}
+
+.clearance-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.clearance-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.clearance-row-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.clearance-label {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.clearance-values {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.clearance-values strong {
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.clearance-sep {
+  color: var(--text-muted);
+}
+
+.clearance-margin {
+  margin-left: 8px;
+  color: var(--positive);
+}
+
+.clearance-margin.is-tight {
+  color: var(--accent);
+}
+
+.clearance-track {
+  position: relative;
+  height: 8px;
+  border-radius: 4px;
+  background-color: var(--bg-deep);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+}
+
+.clearance-fill {
+  height: 100%;
+  border-radius: 4px;
+  background-color: #7c818d;
+}
+
+.clearance-fill.is-tight {
+  background-color: var(--accent);
+}
+
+/* ==========================================================================
+   7. 30-Day Freight Forecast Chart (Visual Moment 1 — Centerpiece)
+   ========================================================================== */
+.forecast-summary-pills {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.forecast-summary-pills div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.forecast-summary-pills span {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.forecast-summary-pills strong {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.forecast-chart-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.chart-readout {
+  min-height: 24px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 13px;
+}
+
+.chart-readout-hint {
+  color: var(--text-muted);
+}
+
+.chart-readout-day {
+  color: var(--text-secondary);
+}
+
+.chart-readout-val {
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.chart-readout-delta {
+  color: var(--text-secondary);
+}
+
+.forecast-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  cursor: crosshair;
+}
+
+.chart-grid-line {
+  stroke: rgba(237, 237, 238, 0.06);
+  stroke-width: 1;
+}
+
+.chart-axis-text {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  fill: var(--text-muted);
+}
+
+.chart-spot-line {
+  stroke: rgba(237, 237, 238, 0.24);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+
+.chart-spot-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  fill: var(--text-secondary);
+}
+
+.chart-line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.chart-milestone {
+  fill: var(--bg-surface);
+  stroke: var(--accent);
+  stroke-width: 1.75;
+}
+
+.chart-crosshair {
+  stroke: rgba(237, 237, 238, 0.2);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+.chart-active-dot {
+  fill: var(--accent);
+  stroke: var(--bg-surface);
+  stroke-width: 2;
+}
+
+.forecast-footer {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-subtle);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.outlook-cell span {
+  display: block;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.outlook-cell strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.outlook-dir {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ==========================================================================
+   8. Charter Timing & Contract Strategy Lists
+   ========================================================================== */
+.scenario-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.scenario-row {
+  padding: 16px;
+  border-radius: var(--radius-inner);
+  background-color: var(--bg-raised);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.scenario-row.is-recommended {
+  background-color: var(--bg-hover);
+  border-color: var(--border-strong);
+  box-shadow: inset 2px 0 0 var(--accent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.scenario-name-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.scenario-name-row strong {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.scenario-meta {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.scenario-figures {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.scenario-figures strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.scenario-figures span {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.panel-footnote {
+  margin-top: 16px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   9. Decision Rationale
+   ========================================================================== */
+.rationale-panel h2 {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.rationale-panel p {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  max-width: 76ch;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+@media (max-width: 1120px) {
+  .control-form {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .form-action {
+    grid-column: span 2;
+  }
+
+  .btn-primary {
+    width: 100%;
+  }
+
+  .split-7-5,
+  .split-6-6,
+  .port-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .decision-primary {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .decision-cost {
+    text-align: left;
+    padding-left: 0;
+    padding-top: 16px;
+    border-left: none;
+    border-top: 1px solid var(--border-subtle);
+    width: 100%;
+  }
+}
+
+@media (max-width: 820px) {
+  .topbar-inner {
+    padding: 0 20px;
+  }
+
+  .route-strip,
+  .brand-divider,
+  .brand-sub {
+    display: none;
+  }
+
+  .workspace {
+    padding: 20px 20px 48px;
+  }
+
+  .metrics-row,
+  .spec-strip,
+  .forecast-footer,
+  .skeleton-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .rejected-row {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 12px;
+  }
+
+  .rejected-head {
+    display: none;
+  }
+
+  .rejected-reasons {
+    grid-column: span 2;
+  }
+
+  .forecast-summary-pills {
+    gap: 16px;
+  }
+}
+
+@media (max-width: 560px) {
+  .control-form,
+  .metrics-row,
+  .spec-strip,
+  .port-specs,
+  .criteria-list,
+  .breakdown-legend,
+  .forecast-footer {
+    grid-template-columns: 1fr;
+  }
+
+  .form-action {
+    grid-column: span 1;
+  }
+
+  .panel-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .forecast-summary-pills {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .forecast-summary-pills div {
+    align-items: flex-start;
+  }
+
+  .fleet-row {
+    grid-template-columns: 1fr 72px;
+  }
+
+  .fleet-row > :nth-child(2),
+  .fleet-row > :nth-child(3) {
+    display: none;
+  }
+}
