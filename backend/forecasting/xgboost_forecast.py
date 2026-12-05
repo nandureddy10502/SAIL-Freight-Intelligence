@@ -1,6 +1,14 @@
+from functools import lru_cache
 import pandas as pd
 import numpy as np
 from xgboost import XGBRegressor
+
+
+@lru_cache(maxsize=1)
+def _load_freight_data():
+    df = pd.read_csv("data/freight.csv")
+    df["date"] = pd.to_datetime(df["date"])
+    return df
 
 
 def create_features(df):
@@ -27,7 +35,7 @@ def train_model(
     vessel_class="Panamax"
 ):
 
-    df = pd.read_csv("data/freight.csv")
+    df = _load_freight_data()
 
     df = df[
         (df["origin"] == origin) &
@@ -40,8 +48,6 @@ def train_model(
             f"No freight data available for "
             f"{origin} → {destination} → {vessel_class}"
         )
-
-    df["date"] = pd.to_datetime(df["date"])
 
     df = df.sort_values("date").reset_index(drop=True)
 
@@ -82,12 +88,8 @@ def train_model(
     return model, df, features
 
 
-def forecast_future(
-    origin="Australia",
-    destination="Dhamra",
-    vessel_class="Panamax",
-    days=30
-):
+@lru_cache(maxsize=64)
+def _forecast_future_cached(origin, destination, vessel_class, days):
 
     model, df, features = train_model(
         origin,
@@ -138,12 +140,25 @@ def forecast_future(
 
         history.append(prediction)
 
-        forecasts.append({
-            "date": current_date.strftime("%Y-%m-%d"),
-            "forecast": round(prediction, 2)
-        })
+        forecasts.append((
+            current_date.strftime("%Y-%m-%d"),
+            round(prediction, 2)
+        ))
 
-    return forecasts
+    return tuple(forecasts)
+
+
+def forecast_future(
+    origin="Australia",
+    destination="Dhamra",
+    vessel_class="Panamax",
+    days=30
+):
+    cached = _forecast_future_cached(origin, destination, vessel_class, days)
+    return [
+        {"date": date, "forecast": value}
+        for date, value in cached
+    ]
 
 
 if __name__ == "__main__":

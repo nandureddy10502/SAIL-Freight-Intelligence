@@ -14,7 +14,9 @@ import {
 import { ForecastChart } from "./components/ForecastChart";
 import { PortClearance } from "./components/PortClearance";
 
-const API_BASE = "http://127.0.0.1:8000";
+const API_BASE = (
+  import.meta.env.VITE_API_URL || "http://127.0.0.1:8000"
+).replace(/\/+$/, "");
 
 function formatDollars(value) {
   return `$${Math.round(value).toLocaleString("en-US")}`;
